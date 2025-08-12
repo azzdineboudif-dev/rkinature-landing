@@ -1,0 +1,526 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>rkianature — Santé & Beauté naturelles du Maroc</title>
+  <meta name="description" content="Cosmétiques & soins artisanaux, inspirés des rituels marocains. Ingrédients d’origine naturelle, paiement sécurisé Stripe." />
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Poppins:wght@600;700&display=swap" rel="stylesheet">
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          colors: {
+            primary: '#007198',
+            primary6: '#0594D0',
+            accent: '#04BBFF'
+          },
+          fontFamily: {
+            sans: ['Inter', 'ui-sans-serif', 'system-ui'],
+            display: ['Poppins', 'ui-sans-serif', 'system-ui']
+          }
+        }
+      }
+    }
+  </script>
+  <style>
+    :root {
+      --primary:#007198;
+      --primary-600:#0594D0;
+      --accent:#04BBFF;
+    }
+    .btn-primary{background:var(--primary);color:white}
+    .btn-primary:hover{background:var(--primary-600)}
+    .btn-outline{border:2px solid var(--accent);color:var(--primary)}
+    .btn-outline:hover{background:var(--accent);color:#003348}
+  
+    /* High-contrast nav over hero */
+    #site-nav.nav-on-hero .nav-link { color:#fff !important; text-shadow:0 1px 2px rgba(0,0,0,.35); }
+    #site-nav.nav-on-hero .nav-link:hover { opacity:.85; }
+    #site-nav.nav-on-hero .brand-text { color:#fff !important; text-shadow:0 1px 2px rgba(0,0,0,.35); }
+    #site-nav.nav-on-hero .btn-primary { background:#fff; color:#007198; }
+    #site-nav.nav-on-hero .btn-primary:hover { background:#f1f5f9; color:#005b78; }
+    #site-nav.nav-on-hero .btn-outline { border-color:#fff; color:#fff; }
+    #site-nav.nav-on-hero .btn-outline:hover { background:#fff; color:#003348; }
+
+  
+    /* Text-only CTA in nav (no background) */
+    .btn-cta-text { font-weight: 700; padding: .5rem 0; }
+    /* Default (when not over hero): dark text in primary color */
+    #site-nav .btn-cta-text { color: var(--primary); }
+    /* Over hero (white on image) */
+    #site-nav.nav-on-hero .btn-cta-text { color: #fff !important; text-shadow:0 1px 2px rgba(0,0,0,.35); }
+    #site-nav .btn-cta-text:hover { opacity:.85; }
+
+  
+    /* Nav link visibility */
+    #site-nav .nav-link { font-weight: 600; }
+    
+  </style>
+</head>
+<body class="bg-white text-slate-800 antialiased selection:bg-accent/30">
+  <!-- Top Bar -->
+  <div class="w-full bg-slate-50 text-sm">
+    <div class="max-w-7xl mx-auto px-6 lg:px-10 py-2 flex flex-col sm:flex-row items-center justify-between gap-2">
+      <div class="flex items-center gap-3">
+        <img src="assets/logo-rkianature.png" alt="rkianature" class="h-6 w-auto" />
+        <span class="font-medium">Découvrez la santé et la beauté naturelles du Maroc</span>
+      </div>
+      <div class="flex items-center gap-4">
+        <a href="tel:+33760223429" class="hover:text-primary">FR : +33 7 60 22 34 29</a>
+        <a href="tel:+212666999920" class="hover:text-primary">MA : +212 6 66 99 99 20</a>
+        <a target="_blank" href="https://wa.me/33760223429" class="rounded-full px-3 py-1 btn-outline text-sm">WhatsApp</a>
+      </div>
+    </div>
+  </div>
+
+  <!-- Header / Hero -->
+  <header id="hero" class="relative overflow-hidden">
+    <div class="absolute inset-0 -z-10">
+      <div class="absolute inset-0 bg-black/35" id="hero-overlay" style="pointer-events:none"></div>
+      <img src="assets/banner-maroc-bleu.jpg" alt="Bannière rkianature" id="hero-bg" style="transition:opacity 0.2s linear; will-change: transform;" class="w-full h-full object-cover opacity-90" />
+    </div>
+    <nav id="site-nav" class="nav-on-hero" class="max-w-7xl mx-auto px-4 py-4 flex items-center justify-between">
+      <div class="flex items-center gap-3">
+        <img src="assets/logo-rkianature.png" class="h-10 w-auto" alt="rkianature logo"/>
+        <span class="brand-text font-display font-semibold text-lg tracking-wide">rkianature</span>
+      </div>
+      <div class="hidden sm:flex items-center gap-7 lg:gap-8 ml-auto justify-end mr-2 lg:mr-4">
+        <a href="#benefices" class="nav-link hover:text-primary">Bénéfices</a>
+        <a href="#produits" class="nav-link hover:text-primary">Produits</a>
+        <a href="#ingredients" class="nav-link hover:text-primary">Ingrédients</a>
+        <a href="#faq" class="nav-link hover:text-primary">FAQ</a>
+        <a href="#contact" class="nav-link hover:text-primary">Contact</a>
+        <a href="#produits" class="nav-link btn-cta-text">Acheter</a>
+      </div>
+    </nav>
+    <div class="max-w-7xl mx-auto px-4 py-20 sm:py-28">
+      <div class="bg-white/85 backdrop-blur rounded-3xl p-8 sm:p-12 shadow-xl max-w-3xl">
+        <h1 class="font-display text-3xl sm:text-5xl font-bold leading-tight text-slate-900">
+          Découvrez la santé et la beauté naturelles du Maroc
+        </h1>
+        <p class="mt-4 text-lg text-slate-700">Cosmétiques & soins artisanaux. Ingrédients d’origine naturelle, formulations douces, écoresponsables.</p>
+        <div class="mt-6 flex flex-wrap gap-3 justify-end">
+          <a href="#produits" class="btn-primary rounded-full px-6 py-3 text-base font-semibold">Acheter maintenant</a>
+          <a target="_blank" href="https://wa.me/212666999920" class="btn-outline rounded-full px-6 py-3 text-base font-semibold">WhatsApp</a>
+        </div>
+        <div class="mt-4 flex items-center gap-4 text-sm text-slate-600">
+          <span>✅ Paiement sécurisé</span>
+          <span>🚚 Livraison rapide</span>
+          <span>↩️ Retours faciles</span>
+        </div>
+      </div>
+    </div>
+  </header>
+
+  <!-- Bénéfices -->
+  <section id="benefices" class="py-16 bg-slate-50">
+    <div class="max-w-7xl mx-auto px-4">
+      <h2 class="font-display text-3xl font-bold">Pourquoi choisir rkianature</h2>
+      <div class="mt-8 grid sm:grid-cols-2 lg:grid-cols-3 gap-6">
+        <div class="p-6 bg-white rounded-2xl shadow hover:shadow-md transition">
+          <h3 class="font-semibold text-lg">Ingrédients naturels</h3>
+          <p class="text-slate-600 mt-2">Huiles, beurres et poudres minérales sélectionnées.</p>
+        </div>
+        <div class="p-6 bg-white rounded-2xl shadow hover:shadow-md transition">
+          <h3 class="font-semibold text-lg">Savoir‑faire artisanal</h3>
+          <p class="text-slate-600 mt-2">Petites productions pour une qualité constante.</p>
+        </div>
+        <div class="p-6 bg-white rounded-2xl shadow hover:shadow-md transition">
+          <h3 class="font-semibold text-lg">Douceur & efficacité</h3>
+          <p class="text-slate-600 mt-2">Sans parabens ni SLS <em>(à confirmer)</em>.</p>
+        </div>
+        <div class="p-6 bg-white rounded-2xl shadow hover:shadow-md transition">
+          <h3 class="font-semibold text-lg">Écoresponsable</h3>
+          <p class="text-slate-600 mt-2">Emballages sobres, triés et recyclables.</p>
+        </div>
+        <div class="p-6 bg-white rounded-2xl shadow hover:shadow-md transition">
+          <h3 class="font-semibold text-lg">Paiement sécurisé</h3>
+          <p class="text-slate-600 mt-2">Stripe (CB, Apple Pay/Google Pay).</p>
+        </div>
+        <div class="p-6 bg-white rounded-2xl shadow hover:shadow-md transition">
+          <h3 class="font-semibold text-lg">Support rapide</h3>
+          <p class="text-slate-600 mt-2">WhatsApp & téléphone.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Produits -->
+  <section id="produits" class="py-16">
+    <div class="max-w-7xl mx-auto px-4">
+      <div class="flex items-end justify-between gap-4">
+        <h2 class="font-display text-3xl font-bold">Produits phares</h2>
+        <p class="text-slate-500">Prix & stocks : à compléter</p>
+      </div>
+      <div class="mt-8 grid sm:grid-cols-2 lg:grid-cols-3 gap-6">
+        <!-- Product Card Template -->
+        <div class="group bg-white rounded-2xl shadow hover:shadow-lg transition overflow-hidden">
+          <img src="assets/savon-argan-miel.jpg" alt="Savon Argan & Miel" class="h-56 w-full object-cover">
+          <div class="p-6">
+            <h3 class="font-semibold text-lg">Savon à froid Argan & Miel</h3>
+            <p class="text-slate-600 mt-1">Nourrit et adoucit la peau.</p>
+            <div class="mt-4 flex items-center justify-between">
+              <span class="font-bold text-slate-900">—</span>
+              <div class="flex gap-2">
+                <button data-price-id="price_XXX1" class="btn-primary rounded-full px-4 py-2 text-sm">Acheter</button>
+                <button class="btn-outline rounded-full px-4 py-2 text-sm add-to-cart" disabled>Panier</button>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <div class="group bg-white rounded-2xl shadow hover:shadow-lg transition overflow-hidden">
+          <img src="assets/savon-ghassoul-eucalyptus.jpg" alt="Savon Ghassoul & Eucalyptus" class="h-56 w-full object-cover">
+          <div class="p-6">
+            <h3 class="font-semibold text-lg">Savon Ghassoul & Eucalyptus</h3>
+            <p class="text-slate-600 mt-1">Purifie en douceur, peau nette.</p>
+            <div class="mt-4 flex items-center justify-between">
+              <span class="font-bold text-slate-900">—</span>
+              <div class="flex gap-2">
+                <button data-price-id="price_XXX2" class="btn-primary rounded-full px-4 py-2 text-sm">Acheter</button>
+                <button class="btn-outline rounded-full px-4 py-2 text-sm add-to-cart" disabled>Panier</button>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <div class="group bg-white rounded-2xl shadow hover:shadow-lg transition overflow-hidden">
+          <img src="assets/savon-lavande.jpg" alt="Savon Relax Lavande" class="h-56 w-full object-cover">
+          <div class="p-6">
+            <h3 class="font-semibold text-lg">Savon Relax Lavande</h3>
+            <p class="text-slate-600 mt-1">Apaisant et aromatique pour le quotidien.</p>
+            <div class="mt-4 flex items-center justify-between">
+              <span class="font-bold text-slate-900">—</span>
+              <div class="flex gap-2">
+                <button data-price-id="price_XXX3" class="btn-primary rounded-full px-4 py-2 text-sm">Acheter</button>
+                <button class="btn-outline rounded-full px-4 py-2 text-sm add-to-cart" disabled>Panier</button>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <div class="group bg-white rounded-2xl shadow hover:shadow-lg transition overflow-hidden">
+          <img src="assets/savon-rose-avoine.jpg" alt="Savon Rose & Avoine" class="h-56 w-full object-cover">
+          <div class="p-6">
+            <h3 class="font-semibold text-lg">Savon Rose & Avoine</h3>
+            <p class="text-slate-600 mt-1">Ultra‑doux, confort immédiat.</p>
+            <div class="mt-4 flex items-center justify-between">
+              <span class="font-bold text-slate-900">—</span>
+              <div class="flex gap-2">
+                <button data-price-id="price_XXX4" class="btn-primary rounded-full px-4 py-2 text-sm">Acheter</button>
+                <button class="btn-outline rounded-full px-4 py-2 text-sm add-to-cart" disabled>Panier</button>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <div class="group bg-white rounded-2xl shadow hover:shadow-lg transition overflow-hidden">
+          <img src="assets/lessive-neroli.jpg" alt="Lessive naturelle au Néroli" class="h-56 w-full object-cover">
+          <div class="p-6">
+            <h3 class="font-semibold text-lg">Lessive naturelle au Néroli</h3>
+            <p class="text-slate-600 mt-1">Propre, frais et doux pour la peau.</p>
+            <div class="mt-4 flex items-center justify-between">
+              <span class="font-bold text-slate-900">—</span>
+              <div class="flex gap-2">
+                <button data-price-id="price_XXX5" class="btn-primary rounded-full px-4 py-2 text-sm">Acheter</button>
+                <button class="btn-outline rounded-full px-4 py-2 text-sm add-to-cart" disabled>Panier</button>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <div class="group bg-white rounded-2xl shadow hover:shadow-lg transition overflow-hidden">
+          <img src="assets/barre-corporelle.jpg" alt="Barre corporelle 100% naturelle" class="h-56 w-full object-cover">
+          <div class="p-6">
+            <h3 class="font-semibold text-lg">Barre corporelle 100% naturelle</h3>
+            <p class="text-slate-600 mt-1">Hydrate et revitalise la peau.</p>
+            <div class="mt-4 flex items-center justify-between">
+              <span class="font-bold text-slate-900">—</span>
+              <div class="flex gap-2">
+                <button data-price-id="price_XXX6" class="btn-primary rounded-full px-4 py-2 text-sm">Acheter</button>
+                <button class="btn-outline rounded-full px-4 py-2 text-sm add-to-cart" disabled>Panier</button>
+              </div>
+            </div>
+          </div>
+        </div>
+
+      </div>
+    </div>
+  </section>
+
+  <!-- Comment ça marche / Ingrédients -->
+  <section id="ingredients" class="py-16 bg-slate-50">
+    <div class="max-w-7xl mx-auto px-4">
+      <h2 class="font-display text-3xl font-bold">Comment ça marche</h2>
+      <div class="mt-6 grid sm:grid-cols-3 gap-6">
+        <div class="bg-white p-6 rounded-2xl shadow">
+          <div class="text-2xl">1️⃣</div>
+          <h3 class="font-semibold mt-2">Choisissez vos produits</h3>
+          <p class="text-slate-600 mt-1">Sélectionnez vos favoris et ajoutez au panier.</p>
+        </div>
+        <div class="bg-white p-6 rounded-2xl shadow">
+          <div class="text-2xl">2️⃣</div>
+          <h3 class="font-semibold mt-2">Paiement sécurisé</h3>
+          <p class="text-slate-600 mt-1">Stripe : CB, Apple Pay, Google Pay.</p>
+        </div>
+        <div class="bg-white p-6 rounded-2xl shadow">
+          <div class="text-2xl">3️⃣</div>
+          <h3 class="font-semibold mt-2">Livraison rapide</h3>
+          <p class="text-slate-600 mt-1">À domicile, suivi et retours faciles.</p>
+        </div>
+      </div>
+
+      <div class="mt-12">
+        <h3 class="font-display text-2xl font-bold">Nos ingrédients héros</h3>
+        <div class="mt-6 grid sm:grid-cols-3 gap-6">
+          <div class="bg-white p-6 rounded-2xl shadow">
+            <h4 class="font-semibold">Argan</h4>
+            <p class="text-slate-600 mt-1">Origine : Maroc — nourrissant et émollient.</p>
+          </div>
+          <div class="bg-white p-6 rounded-2xl shadow">
+            <h4 class="font-semibold">Ghassoul</h4>
+            <p class="text-slate-600 mt-1">Argile volcanique — nettoie en douceur.</p>
+          </div>
+          <div class="bg-white p-6 rounded-2xl shadow">
+            <h4 class="font-semibold">Fleur d’oranger</h4>
+            <p class="text-slate-600 mt-1">Parfum signature aux notes délicates.</p>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Preuves / Avis -->
+  <section class="py-16">
+    <div class="max-w-7xl mx-auto px-4">
+      <h2 class="font-display text-3xl font-bold">La confiance, ça compte</h2>
+      <div class="mt-6 grid sm:grid-cols-3 gap-6">
+        <div class="bg-white p-6 rounded-2xl shadow">
+          <h3 class="font-semibold">Fabrication soignée</h3>
+          <p class="text-slate-600 mt-1">Petites séries pour une qualité constante.</p>
+        </div>
+        <div class="bg-white p-6 rounded-2xl shadow">
+          <h3 class="font-semibold">Service humain</h3>
+          <p class="text-slate-600 mt-1">WhatsApp pour vous conseiller rapidement.</p>
+        </div>
+        <div class="bg-white p-6 rounded-2xl shadow">
+          <h3 class="font-semibold">Retours faciles</h3>
+          <p class="text-slate-600 mt-1">Politique de retour claire (à définir).</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Garanties & FAQ -->
+  <section id="faq" class="py-16 bg-slate-50">
+    <div class="max-w-7xl mx-auto px-4">
+      <h2 class="font-display text-3xl font-bold">Garanties & FAQ</h2>
+      <div class="mt-8 grid md:grid-cols-2 gap-8">
+        <div class="bg-white rounded-2xl p-6 shadow">
+          <h3 class="font-semibold text-lg">Garanties</h3>
+          <ul class="list-disc pl-6 text-slate-600 mt-2 space-y-1">
+            <li>Satisfait ou remboursé sous 14 jours <em>(à confirmer)</em></li>
+            <li>Paiement 3D Secure via Stripe</li>
+            <li>Support WhatsApp & téléphone</li>
+          </ul>
+        </div>
+        <div class="bg-white rounded-2xl p-6 shadow">
+          <h3 class="font-semibold text-lg">FAQ</h3>
+          <div class="mt-2 space-y-3 text-slate-700">
+            <details class="p-3 rounded-lg bg-slate-50">
+              <summary class="font-medium">Vos produits remplacent-ils un traitement médical ?</summary>
+              <p class="mt-2 text-slate-600">Non. Nos produits sont cosmétiques / bien‑être et ne remplacent pas l’avis d’un professionnel de santé.</p>
+            </details>
+            <details class="p-3 rounded-lg bg-slate-50">
+              <summary class="font-medium">Délais de livraison</summary>
+              <p class="mt-2 text-slate-600">À définir (ex. 48–72h MA, 3–5j FR).</p>
+            </details>
+            <details class="p-3 rounded-lg bg-slate-50">
+              <summary class="font-medium">Moyens de paiement</summary>
+              <p class="mt-2 text-slate-600">Stripe : CB, Apple Pay, Google Pay.</p>
+            </details>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Capture d'emails -->
+  <section class="py-16">
+    <div class="max-w-3xl mx-auto px-4 text-center">
+      <h2 class="font-display text-3xl font-bold">Un cadeau pour votre 1ère commande</h2>
+      <p class="text-slate-600 mt-2">Inscrivez‑vous pour recevoir un code −10% et un mini‑guide PDF.</p>
+      <form class="mt-6 flex gap-2 justify-center">
+        <input type="email" required placeholder="Votre email" class="w-full max-w-md px-4 py-3 rounded-2xl border border-slate-300 focus:outline-none focus:ring-2 focus:ring-accent">
+        <button class="btn-primary rounded-2xl px-6">Recevoir</button>
+      </form>
+      <p class="text-xs text-slate-500 mt-2">En vous inscrivant, vous acceptez de recevoir des emails marketing. Vous pouvez vous désabonner à tout moment.</p>
+    </div>
+  </section>
+
+  <!-- Contact -->
+  <section id="contact" class="py-16 bg-slate-50">
+    <div class="max-w-7xl mx-auto px-4 grid lg:grid-cols-2 gap-10">
+      <div>
+        <h2 class="font-display text-3xl font-bold">Contact</h2>
+        <p class="text-slate-600 mt-2">Une question ? Un conseil produit ? Écrivez‑nous ou appelez‑nous.</p>
+        <div class="mt-6 space-y-3">
+          <p>🇫🇷 France : <a href="tel:+33760223429" class="text-primary hover:underline">+33 7 60 22 34 29</a></p>
+          <p>🇲🇦 Maroc : <a href="tel:+212666999920" class="text-primary hover:underline">+212 6 66 99 99 20</a></p>
+          <p>WhatsApp : <a target="_blank" class="text-primary hover:underline" href="https://wa.me/212666999920">+212 6 66 99 99 20</a></p>
+          <p>Email : <span class="text-slate-500">à définir</span></p>
+          <p>Adresse : <span class="text-slate-500">à définir</span></p>
+          <div class="flex gap-3 mt-2">
+            <a target="_blank" href="https://wa.me/212666999920" class="btn-primary rounded-2xl px-5 py-2">WhatsApp</a>
+            <a href="tel:+33760223429" class="btn-outline rounded-2xl px-5 py-2">Appeler FR</a>
+          </div>
+        </div>
+      </div>
+      <div class="bg-white rounded-3xl shadow p-6">
+        <form class="space-y-3">
+          <div class="grid sm:grid-cols-2 gap-3">
+            <input class="px-4 py-3 rounded-xl border border-slate-300" placeholder="Nom" required>
+            <input class="px-4 py-3 rounded-xl border border-slate-300" type="email" placeholder="Email" required>
+          </div>
+          <input class="px-4 py-3 rounded-xl border border-slate-300 w-full" placeholder="Téléphone (optionnel)">
+          <textarea class="px-4 py-3 rounded-xl border border-slate-300 w-full" placeholder="Votre message" rows="4" required></textarea>
+          <button class="btn-primary rounded-xl px-6 py-3">Envoyer</button>
+        </form>
+        <p class="text-xs text-slate-500 mt-2">En envoyant ce formulaire, vous acceptez notre politique de confidentialité.</p>
+      </div>
+    </div>
+  </section>
+
+  <!-- Footer -->
+  <footer class="pt-12 pb-8 bg-slate-900 text-slate-100">
+    <div class="max-w-7xl mx-auto px-4 grid sm:grid-cols-2 lg:grid-cols-4 gap-8">
+      <div>
+        <div class="flex items-center gap-2">
+          <img src="assets/logo-rkianature.png" class="h-8" alt="rkianature">
+          <span class="font-display font-semibold text-xl">rkianature</span>
+        </div>
+        <p class="text-slate-400 mt-2">Cosmétiques & soins inspirés du Maroc. Fabrication soignée, ingrédients d’origine naturelle.</p>
+      </div>
+      <div>
+        <h4 class="font-semibold mb-2">Boutique</h4>
+        <ul class="space-y-1 text-slate-300">
+          <li><a href="#produits" class="hover:text-accent">Produits</a></li>
+          <li><a href="#benefices" class="nav-link hover:text-accent">Bénéfices</a></li>
+          <li><a href="#faq" class="nav-link hover:text-accent">FAQ</a></li>
+        </ul>
+      </div>
+      <div>
+        <h4 class="font-semibold mb-2">Légal</h4>
+        <ul class="space-y-1 text-slate-300">
+          <li><a href="#" class="hover:text-accent">Mentions légales</a></li>
+          <li><a href="#" class="hover:text-accent">Politique de confidentialité</a></li>
+          <li><a href="#" class="hover:text-accent">CGV</a></li>
+          <li><a href="#" class="hover:text-accent">Retours & remboursements</a></li>
+          <li><a href="#" class="hover:text-accent">Cookies</a></li>
+        </ul>
+      </div>
+      <div>
+        <h4 class="font-semibold mb-2">Santé</h4>
+        <p class="text-slate-400 text-sm">Ces informations ne remplacent pas l’avis d’un professionnel de santé. En cas de doute, demandez conseil à votre médecin ou pharmacien.</p>
+      </div>
+    </div>
+    <div class="mt-8 border-t border-slate-800 pt-4 text-center text-slate-500 text-sm">
+      © <span id="year"></span> rkianature — Tous droits réservés.
+    </div>
+  </footer>
+
+  <!-- Floating WhatsApp -->
+  <a target="_blank" href="https://wa.me/212666999920" class="fixed bottom-6 right-6 rounded-full px-5 py-3 shadow-xl btn-primary">WhatsApp</a>
+
+  <!-- Stripe Checkout (placeholder) -->
+  <script src="https://js.stripe.com/v3/"></script>
+  <script>
+    const STRIPE_PUBLISHABLE_KEY = "pk_test_xxxxxxxxxxxxxxxxxxxxxxxxx"; // À remplacer
+    const stripe = Stripe(STRIPE_PUBLISHABLE_KEY);
+
+    document.querySelectorAll('button[data-price-id]').forEach(btn => {
+      btn.addEventListener('click', async () => {
+        const priceId = btn.getAttribute('data-price-id');
+        // Remplacez success_url et cancel_url par vos URLs
+        const { error } = await stripe.redirectToCheckout({
+          lineItems: [{ price: priceId, quantity: 1 }],
+          mode: 'payment',
+          successUrl: window.location.origin + '/?checkout=success',
+          cancelUrl: window.location.origin + '/?checkout=cancel'
+        });
+        if (error) alert(error.message);
+      });
+    });
+
+    document.getElementById('year').textContent = new Date().getFullYear();
+  
+  // Parallax + fade-out for hero banner
+
+    // Toggle high-contrast nav when over hero
+    const nav = document.getElementById('site-nav');
+    if (nav && hero) {
+      const setNavState = () => {
+        const y = window.scrollY || window.pageYOffset;
+        const threshold = hero.offsetHeight - (nav.offsetHeight + 10);
+        if (y < Math.max(0, threshold)) {
+          nav.classList.add('nav-on-hero');
+        } else {
+          nav.classList.remove('nav-on-hero');
+        }
+      };
+      setNavState();
+      window.addEventListener('scroll', setNavState, { passive: true });
+      window.addEventListener('resize', setNavState);
+    }
+
+  (function(){
+    const hero = document.getElementById('hero');
+    const bg = document.getElementById('hero-bg');
+    const overlay = document.getElementById('hero-overlay');
+    if (!hero || !bg) return;
+    const onScroll = () => {
+      const h = hero.offsetHeight || 1;
+      const y = window.scrollY || window.pageYOffset;
+      const progress = Math.min(1, y / (h * 0.9));
+      // parallax translate
+      bg.style.transform = `translateY(${y * 0.25}px)`;
+      // fade out as we scroll the hero height
+      const opacity = 1 - progress;
+      bg.style.opacity = opacity;
+      if (overlay) overlay.style.opacity = Math.max(0, opacity - 0.1);
+    };
+    onScroll();
+    window.addEventListener('scroll', onScroll, { passive: true });
+    window.addEventListener('resize', onScroll);
+  })();
+
+</script>
+
+  <!-- Tracking placeholders -->
+  <!-- GA4 : remplacez G-XXXXXXX
+  <script async src="https://www.googletagmanager.com/gtag/js?id=G-XXXXXXX"></script>
+  <script>
+    window.dataLayer = window.dataLayer || [];
+    function gtag(){dataLayer.push(arguments);}
+    gtag('js', new Date());
+    gtag('config', 'G-XXXXXXX');
+  </script> -->
+
+  <!-- Meta Pixel : remplacez 1234567890
+  <script>
+    !function(f,b,e,v,n,t,s)
+    {if(f.fbq)return;n=f.fbq=function(){n.callMethod? n.callMethod.apply(n,arguments):n.queue.push(arguments)};
+    if(!f._fbq)f._fbq=n;n.push=n;n.loaded=!0;n.version='2.0';n.queue=[];
+    t=b.createElement(e);t.async=!0;t.src=v;s=b.getElementsByTagName(e)[0];
+    s.parentNode.insertBefore(t,s)}
+    (window, document,'script','https://connect.facebook.net/en_US/fbevents.js');
+    fbq('init', '1234567890'); fbq('track', 'PageView');
+  </script>
+  <noscript><img height="1" width="1" style="display:none"
+  src="https://www.facebook.com/tr?id=1234567890&ev=PageView&noscript=1"/></noscript> -->
+</body>
+</html>
